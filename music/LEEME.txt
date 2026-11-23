@@ -1,0 +1,3 @@
+Pon aqui tus canciones (.mp3, .wav, .wma, .m4a).
+En el juego se mostrara solo el nombre, sin la extension.
+En Linux se aceptan tambien .ogg, .flac y .opus (con mpv o ffplay).
