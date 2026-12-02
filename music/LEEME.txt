@@ -1,3 +1,4 @@
 Pon aqui tus canciones (.mp3, .wav, .wma, .m4a).
 En el juego se mostrara solo el nombre, sin la extension.
-En Linux se aceptan tambien .ogg, .flac y .opus (con mpv o ffplay).
+En Linux se aceptan tambien .ogg, .flac, .opus y .webm (con mpv o ffplay).
+Si tienes instalado FreePlay (github.com/GersonAAM/freeplay), tus canciones y playlists se cargan automaticamente sin necesidad de copiarlas aqui.
