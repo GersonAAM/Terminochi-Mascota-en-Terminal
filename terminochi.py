@@ -68,6 +68,7 @@ COL = {
 PARTY = [196, 208, 226, 46, 51, 21, 201, 213]  # colores de fiesta
 
 
+@functools.lru_cache(maxsize=4096)
 def vis_len(s):
     return len(ANSI_RE.sub("", s))
 
@@ -105,8 +106,10 @@ def clip_ansi(s, width):
 
 def fit_pad(s, width):
     """Ajusta `s` exactamente a `width` columnas visibles (recorta o rellena)."""
-    clipped = clip_ansi(s, width)
-    return clipped + " " * max(0, width - vis_len(clipped))
+    n = vis_len(s)
+    if n >= width:
+        return clip_ansi(s, width)
+    return s + " " * (width - n)
 
 
 def center_block(lines, cols, rows):
