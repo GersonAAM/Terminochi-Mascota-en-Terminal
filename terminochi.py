@@ -124,6 +124,23 @@ def center_block(lines, cols, rows):
 if IS_WINDOWS:
     import msvcrt
 
+    def _setup_windows_console():
+        """Activa UTF-8 (CP65001) y Virtual Terminal Processing (ANSI) en CMD y PowerShell."""
+        os.system("")
+        try:
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            kernel32.SetConsoleOutputCP(65001)
+            kernel32.SetConsoleCP(65001)
+            for std_id in (-11, -12):  # STD_OUTPUT_HANDLE, STD_ERROR_HANDLE
+                handle = kernel32.GetStdHandle(std_id)
+                if handle and handle != -1:
+                    mode = ctypes.c_uint32()
+                    if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                        kernel32.SetConsoleMode(handle, mode.value | 0x0001 | 0x0004)
+        except Exception:
+            pass
+
     class KeyReader:
         def __enter__(self):
             return self
@@ -5429,7 +5446,7 @@ def main():
         return
 
     if IS_WINDOWS:
-        os.system("")  # activa los codigos ANSI en la consola de Windows
+        _setup_windows_console()
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
